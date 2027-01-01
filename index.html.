@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOVE ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#000;color:#ff527b;
+font-family:monospace;overflow:hidden;
+height:100vh;
+}
+#rain{position:fixed;inset:0;overflow:hidden}
+.drop{
+position:absolute;top:-150px;
+writing-mode:vertical-rl;
+color:#ff1654;
+text-shadow:0 0 9px #ff1654;
+animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(120vh)}}
+.heart{
+position:absolute;top:43%;left:50%;
+transform:translate(-50%,-50%);
+width:95%;text-align:center;
+font-size:12px;line-height:2.2;
+font-weight:bold;
+text-shadow:0 0 9px #ff174f;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{
+50%{transform:translate(-50%,-50%) scale(1.05)}
+}
+.code{
+position:absolute;bottom:25px;left:3%;
+width:94%;background:#101116;
+border:1px solid #292a35;
+border-radius:17px;overflow:hidden;
+box-shadow:0 0 25px #ff174522;
+}
+.header{padding:14px;color:#aaa;
+border-bottom:1px solid #292a35}
+pre{padding:12px;font-size:11px;
+line-height:1.9;color:#b7b7c8}
+.pink{color:#ff648d}
+</style>
+</head>
+<body>
+<div id="rain"></div>
+
+<div class="heart">
+I love you　愛してる　Te amo<br>
+Ich liebe dich　사랑해　Ti amo<br>
+Je t'aime　Я тебя люблю<br><br>
+사랑해　I love you　Te amo<br>
+Я тебя люблю　愛してる<br><br>
+Ti amo　Ich liebe dich<br>
+Je t'aime　사랑해<br><br>
+I LOVE YOU　Te amo<br>
+사랑해　Я тебя люблю<br><br>
+Je t'aime　愛してる<br>
+Ich liebe dich<br><br>
+Ti amo　사랑해<br>
+I love you ❤️
+</div>
+
+<div class="code">
+<div class="header">🔴 🟡 🟢　heart.py — main()</div>
+<pre>
+25  screen.music("love.mp3", loop=True)
+26  for x, y in outline():
+27      light(screen, x, y, LOVE)
+28      time.sleep(0.12)
+29  for x, y, word in inside():
+30      light(screen, x, y, word)
+31      time.sleep(0.06)
+32
+33  <span class="pink">if</span> love:
+34      heart.glow()
+35      forever = True
+</pre>
+</div>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const rain=document.getElementById("rain");
+const words=["LOVE","ЛЮБОВЬ","愛","사랑해"];
+
+for(let i=0;i<35;i++){
+const el=document.createElement("div");
+el.className="drop";
+el.textContent=words[Math.floor(Math.random()*words.length)];
+el.style.left=Math.random()*100+"%";
+el.style.animationDuration=(7+Math.random()*12)+"s";
+el.style.animationDelay=(-Math.random()*15)+"s";
+el.style.fontSize=(12+Math.random()*8)+"px";
+rain.appendChild(el);
+}
+</script>
+</body>
+</html>
